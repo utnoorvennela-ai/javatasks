@@ -1,4 +1,4 @@
-package com.librarymanagement;
+package com.librarymanagement.oops;
 
 public class LibraryServiceImpl implements LibraryService {
 
@@ -35,22 +35,30 @@ public class LibraryServiceImpl implements LibraryService {
 
 	}
 
-	@Override
-	public void deleteBook(int bookId) {
-		System.out.println("request for delete!!!!!!!!!!!!!");
-		// int[]== 1 2 3 4 5=== 1 2 4 4 5== 1 2 4 5 5== 1 2 4 5 0   null
-		for (int i = 0; i < count; i++) {
-			if(bookId==books[i].getBookId()) {
-				for(int j=i;j<count-1;j++) {//j=2  3
-					books[j]=books[j+1];
-				}
-				books[count-1]=null;
-				count--;
-				return;
-			}
-		}
-	}
 
+@Override
+public void deleteBook(int bookId) {
+    boolean flag = false;
+    for (int i = 0; i < count; i++) {
+        if (bookId == books[i].getBookId()) {
+            System.out.println("Request for deleting book!");
+            for (int j = i; j < count - 1; j++) {
+                books[j] = books[j + 1];
+            }
+            books[count - 1] = null;
+            count--;
+            flag = true;
+            System.out.println("Book deleted successfully!");
+            break;
+        }
+    }
+
+    if (!flag) {
+        System.out.println("The book with given ID does not exist");
+    }
+}
+
+	
 	@Override
 	public void findBookById(int bookId) {
 		System.out.println("===================================");
@@ -81,6 +89,16 @@ public class LibraryServiceImpl implements LibraryService {
 		}
 		System.out.println("===================================");
 
+	}
+
+	@Override
+	public boolean bookExists(int bookId) {
+		for(int i=0;i<count;i++) {
+			if(bookId==books[i].getBookId()) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 }

@@ -1,4 +1,4 @@
-package com.librarymanagement;
+package com.librarymanagement.oops;
 
 public class Book {
 	private int bookId;

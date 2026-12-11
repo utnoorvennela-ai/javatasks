@@ -1,4 +1,4 @@
-package com.librarymanagement;
+package com.librarymanagement.oops;
 
 public interface LibraryService {
 	void createBook(Book b);
@@ -6,4 +6,5 @@ public interface LibraryService {
 	void deleteBook(int bookId);
 	void findBookById(int bookId);
 	void findAllBooks();
+	boolean bookExists(int bookId);
 }

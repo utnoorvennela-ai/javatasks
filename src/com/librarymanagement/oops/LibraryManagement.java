@@ -1,4 +1,4 @@
-package com.librarymanagement;
+package com.librarymanagement.oops;
 
 import java.util.Scanner;
 
@@ -41,17 +41,22 @@ public class LibraryManagement {
 			case 2: {
 				System.out.println("enter book id");
 				int bookId = scanner.nextInt();
-				System.out.println("enter book name");
-				scanner.nextLine();
-				String bookName = scanner.nextLine();
-				System.out.println("enter book author");
-				String author = scanner.nextLine();
-				System.out.println("enter price");
-				double price = scanner.nextDouble();
-				System.out.println("enter year");
-				int publishedYear = scanner.nextInt();
+				if(libraryService.bookExists(bookId)) {
+					System.out.println("enter book name");
+					scanner.nextLine();
+					String bookName = scanner.nextLine();
+					System.out.println("enter book author");
+					String author = scanner.nextLine();
+					System.out.println("enter price");
+					double price = scanner.nextDouble();
+					System.out.println("enter year");
+					int publishedYear = scanner.nextInt();
+					libraryService.updateBook(bookId, bookName, author, price, publishedYear);
+				}
+				else {
+					System.out.println("Book Id does not exists!!!");
+				}
 				
-				libraryService.updateBook(bookId, bookName, author, price, publishedYear);
                break;
 			}
 			case 3: {
