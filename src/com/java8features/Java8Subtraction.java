@@ -10,7 +10,7 @@ interface In9{
 //		return sub;
 //	};
 //}
-public class TestJ8Demo9 {
+public class Java8Subtraction  {
 
 	public static void main(String[] args) {
 		In9 i2=(int i,int j) ->{

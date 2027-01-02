@@ -11,7 +11,7 @@ interface In2 {
 //		return sum;
 //	}
 //}
-public class TestJava8Demo2 {
+public class Java8Addition {
 
 	public static void main(String[] args) {
 //		In2 i1=new TestIn2();
