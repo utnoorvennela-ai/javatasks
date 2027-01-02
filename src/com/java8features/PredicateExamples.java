@@ -2,7 +2,7 @@ package com.java8features;
 
 import java.util.function.Predicate;
 
-public class TestJ8Demo8 {
+public class PredicateExamples {
 
 	public static void main(String[] args) {
 

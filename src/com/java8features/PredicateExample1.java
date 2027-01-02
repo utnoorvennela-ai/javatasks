@@ -2,7 +2,7 @@ package com.java8features;
 
 import java.util.function.Predicate;
 
-public class PredicateExample {
+public class PredicateExample1 {
 
 	public static void main(String[] args) {
 		//Check Even or Odd Number
